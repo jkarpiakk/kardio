@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dorobek naukowy — Klinika Kardiologii w Rzeszowie</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #16284F;
+    --navy-light: #28406E;
+    --gold: #B8902E;
+    --gold-light: #D9B96A;
+    --sky: #EAF2FB;
+    --sky-mid: #D7E6F7;
+    --sky-border: #BBD3EC;
+    --gray-text: #5B6472;
+    --gray-line: #E2E6EB;
+    --white: #FFFFFF;
+  }
+  html, body {
+    font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    line-height: 1.5;
+  }
+  a { color: var(--navy-light); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .inst-bar {
+    background: var(--navy);
+    color: #C9D6E8;
+    padding: 10px 24px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .inst-bar span.sep { color: var(--gold-light); margin: 0 10px; }
+
+  .header {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 48px 24px 28px;
+    text-align: center;
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .h1-main {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+  .gold-rule {
+    width: 70px;
+    height: 4px;
+    background: var(--gold);
+    margin: 22px auto;
+  }
+  .h2-sub {
+    font-size: 17px;
+    color: var(--navy-light);
+    line-height: 1.5;
+  }
+  .h2-sub strong { font-weight: 700; color: var(--navy); }
+
+  .director-panel {
+    max-width: 920px;
+    margin: 28px auto 0;
+    padding: 0 24px;
+  }
+  .director-inner {
+    background: var(--sky);
+    border: 1px solid var(--sky-border);
+    border-left: 5px solid var(--gold);
+    border-radius: 6px;
+    padding: 20px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .director-role {
+    font-size: 11px;
+    color: var(--gray-text);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .director-name { font-size: 17px; font-weight: 700; color: var(--navy); }
+  .director-desc {
+    font-size: 13.5px;
+    color: var(--navy-light);
+    line-height: 1.55;
+    flex: 1.4;
+    min-width: 260px;
+    border-left: 1px solid var(--sky-border);
+    padding-left: 22px;
+  }
+
+  .lead {
+    max-width: 760px;
+    margin: 32px auto 0;
+    padding: 0 24px;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: #2A3550;
+    text-align: center;
+  }
+
+  .stats-band {
+    margin-top: 36px;
+    background: var(--navy);
+    padding: 32px 24px;
+  }
+  .stats-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .stat-tile { text-align: center; padding: 0 8px; }
+  .stat-icon { width: 36px; height: 36px; margin-bottom: 12px; }
+  .stat-text { font-size: 13.5px; color: #fff; line-height: 1.45; }
+  .stat-text strong { display: block; font-weight: 700; color: var(--gold-light); font-size: 16px; margin-bottom: 3px; }
+
+  .section-wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  .section-title {
+    margin-top: 52px;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--navy);
+    text-align: center;
+  }
+  .section-title .gold-dot { color: var(--gold); font-weight: 600; }
+  .section-sub {
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--gray-text);
+    margin-top: 6px;
+  }
+
+  .topics-grid {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .topic-card {
+    background: var(--sky);
+    border: 1px solid var(--sky-border);
+    border-radius: 8px;
+    padding: 22px 18px;
+  }
+  .topic-icon { width: 30px; height: 30px; margin-bottom: 14px; }
+  .topic-title { font-size: 14.5px; font-weight: 700; color: var(--navy); line-height: 1.3; margin-bottom: 8px; }
+  .topic-desc { font-size: 12.5px; color: var(--gray-text); line-height: 1.5; }
+
+  .media-grid {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .media-card {
+    background: var(--white);
+    border: 1px solid var(--sky-border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .media-card-top { border-top: 4px solid var(--gold); padding: 16px 18px 0; }
+  .media-date { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--gold); text-transform: uppercase; }
+  .media-card-body { padding: 12px 18px 18px; flex: 1; display: flex; flex-direction: column; }
+  .media-title { font-size: 14.5px; font-weight: 700; color: var(--navy); line-height: 1.3; margin-bottom: 8px; }
+  .media-desc { font-size: 12.5px; color: var(--gray-text); line-height: 1.5; flex: 1; }
+  .media-team { font-size: 11.5px; color: var(--navy-light); margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--gray-line); }
+  .media-team strong { color: var(--navy); font-weight: 700; }
+  .media-sources { font-size: 11px; color: var(--gray-text); margin-top: 8px; }
+  .media-sources a { margin-right: 8px; }
+
+  .pub-list { margin-top: 28px; }
+  .year-block { margin-bottom: 8px; }
+  .year-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--white);
+    background: var(--navy);
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin: 28px 0 12px;
+  }
+  .pub-row {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--gray-line);
+    align-items: flex-start;
+  }
+  .pub-num { font-size: 13px; font-weight: 700; color: var(--gold); width: 26px; flex-shrink: 0; padding-top: 2px; }
+  .pub-body { flex: 1; min-width: 0; }
+  .pub-authors { font-size: 13.5px; color: var(--navy); font-weight: 700; }
+  .pub-authors .reg-author { font-weight: 400; color: var(--navy-light); }
+  .pub-title { font-size: 14px; color: #2A3550; line-height: 1.45; margin-top: 3px; }
+  .pub-meta { font-size: 12px; color: var(--gray-text); margin-top: 4px; }
+  .pub-meta em { font-style: italic; }
+  .pub-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--navy-light);
+    margin-top: 6px;
+    border: 1px solid var(--sky-border);
+    background: var(--sky);
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .pub-link:hover { background: var(--sky-mid); text-decoration: none; }
+  .pub-tag {
+    flex-shrink: 0;
+    align-self: flex-start;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding: 4px 9px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .tag-electro { background: #E6F1FB; color: #185FA5; }
+  .tag-rhythm { background: #FAECE7; color: #993C1D; }
+  .tag-hf { background: #EAF3DE; color: #3B6D11; }
+  .tag-safety { background: #FBEAF0; color: #993556; }
+  .tag-other { background: #F1EFE8; color: #5F5E5A; }
+
+  .note-box {
+    margin: 28px 0 0;
+    background: var(--sky);
+    border: 1px solid var(--sky-border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    font-size: 12px;
+    color: var(--gray-text);
+    line-height: 1.6;
+  }
+
+  .ehra-card {
+    margin-top: 28px;
+    border: 1px solid var(--sky-border);
+    border-radius: 8px;
+    overflow: hidden;
+    max-width: 700px;
+  }
+  .ehra-header { background: var(--navy); color: white; padding: 18px 24px; }
+  .ehra-header-eyebrow { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px; }
+  .ehra-header-title { font-size: 19px; font-weight: 700; }
+  .ehra-body { background: var(--sky); padding: 22px 24px; }
+  .ehra-abstract-title { font-size: 14.5px; font-weight: 700; color: var(--navy); line-height: 1.4; margin-bottom: 16px; }
+  .ehra-field { margin-bottom: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .ehra-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-text); min-width: 90px; }
+  .ehra-value { font-size: 13px; color: #2A3550; line-height: 1.45; flex: 1; min-width: 200px; }
+  .ehra-desc { font-size: 13px; color: #2A3550; line-height: 1.6; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--sky-border); }
+
+  .footer {
+    margin-top: 56px;
+    background: var(--navy);
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .footer-text { font-size: 13px; color: #C9D6E8; line-height: 1.6; }
+  .footer-text strong { color: var(--gold-light); }
+
+  @media (max-width: 800px) {
+    .topics-grid, .media-grid, .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .director-desc { border-left: none; padding-left: 0; border-top: 1px solid var(--sky-border); padding-top: 14px; }
+    .h1-main { font-size: 28px; }
+  }
+  @media (max-width: 560px) {
+    .topics-grid, .media-grid, .stats-grid { grid-template-columns: 1fr; }
+    .pub-row { flex-wrap: wrap; }
+    .pub-tag { margin-left: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="inst-bar">
+  KLINICZNY SZPITAL WOJEWÓDZKI NR 2 IM. ŚW. JADWIGI KRÓLOWEJ W RZESZOWIE
+  <span class="sep">&#9670;</span>
+  COLLEGIUM MEDICUM, UNIWERSYTET RZESZOWSKI
+</div>
+
+<div class="header">
+  <div class="eyebrow">Klinika Kardiologii z Pododdziałem Ostrych Zespołów Wieńcowych</div>
+  <div class="h1-main">Od praktyki klinicznej do nauki</div>
+  <div class="gold-rule"></div>
+  <div class="h2-sub">Publikacje i działalność badawcza<br><strong>Kliniki Kardiologii w Rzeszowie</strong></div>
+</div>
+
+<div class="director-panel">
+  <div class="director-inner">
+    <div style="flex: 1; min-width: 240px;">
+      <div class="director-role">Kierownik Kliniki</div>
+      <div class="director-name">prof. dr hab. n. med. Andrzej Przybylski</div>
+    </div>
+    <div class="director-desc">
+      Specjalista kardiologii i elektroterapii, autor i współautor licznych publikacji naukowych, uczestnik badań klinicznych, były przewodniczący Sekcji Rytmu Serca PTK, ekspert w zakresie wyrobów medycznych. <a href="https://www.researchgate.net/profile/Andrzej-Przybylski-2" target="_blank">Profil naukowy →</a>
+    </div>
+  </div>
+</div>
+
+<div class="lead">
+  Klinika Kardiologii z Pododdziałem Ostrych Zespołów Wieńcowych łączy codzienną, wysokospecjalistyczną opiekę nad pacjentami z aktywną działalnością naukową, udziałem w badaniach klinicznych, współpracą wieloośrodkową oraz publikacjami w czasopismach krajowych i międzynarodowych. Dorobek naukowy obejmuje nowoczesną elektroterapię, stymulację układu przewodzącego, zaburzenia rytmu serca, niewydolność serca, telemonitoring oraz kardiologię interwencyjną.
+</div>
+
+<div class="stats-band">
+  <div class="stats-grid">
+    <div class="stat-tile">
+      <svg class="stat-icon" viewBox="0 0 48 48" fill="none"><rect x="5" y="13" width="38" height="22" rx="3" stroke="#D9B96A" stroke-width="2.2"/><path d="M10 24h6l3 7 5-14 4 9 3-6h7" stroke="#D9B96A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="stat-text"><strong>30+</strong>publikacji i opracowań naukowych (2021–2026)</div>
+    </div>
+    <div class="stat-tile">
+      <svg class="stat-icon" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="6" stroke="#D9B96A" stroke-width="2.2"/><circle cx="10" cy="32" r="5" stroke="#D9B96A" stroke-width="2.2"/><circle cx="38" cy="32" r="5" stroke="#D9B96A" stroke-width="2.2"/><path d="M19 21l-6 7M29 21l6 7" stroke="#D9B96A" stroke-width="2.2"/></svg>
+      <div class="stat-text"><strong>Współpraca</strong>z ośrodkami w Polsce i w Europie</div>
+    </div>
+    <div class="stat-tile">
+      <svg class="stat-icon" viewBox="0 0 48 48" fill="none"><rect x="7" y="11" width="34" height="26" rx="2.5" stroke="#D9B96A" stroke-width="2.2"/><path d="M14 19h20M14 25h20M14 31h12" stroke="#D9B96A" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <div class="stat-text"><strong>Rejestry</strong>i badania wieloośrodkowe</div>
+    </div>
+    <div class="stat-tile">
+      <svg class="stat-icon" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16" stroke="#D9B96A" stroke-width="2.2"/><path d="M8 24h32M24 8c4 4.5 6 10 6 16s-2 11.5-6 16M24 8c-4 4.5-6 10-6 16s2 11.5 6 16" stroke="#D9B96A" stroke-width="2"/></svg>
+      <div class="stat-text"><strong>EHRA 2026</strong>aktywność na forum europejskim</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-wrap">
+
+  <div class="section-title">Główne obszary działalności naukowej</div>
+  <div class="topics-grid">
+    <div class="topic-card">
+      <svg class="topic-icon" viewBox="0 0 48 48" fill="none"><path d="M24 6v10M24 32v10M6 24h10M32 24h10" stroke="#B8902E" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="24" r="9" stroke="#B8902E" stroke-width="2.4"/></svg>
+      <div class="topic-title">Elektroterapia i stymulacja układu przewodzącego</div>
+      <div class="topic-desc">Stymulatory serca, ICD, CRT, S-ICD, leadless pacing, LBBAP/CSP oraz długoterminowa opieka nad pacjentami z urządzeniami wszczepialnymi.</div>
+    </div>
+    <div class="topic-card">
+      <svg class="topic-icon" viewBox="0 0 48 48" fill="none"><path d="M6 26l7 0 4-9 6 16 5-13 4 6h10" stroke="#B8902E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="topic-title">Zaburzenia rytmu serca i ryzyko nagłego zgonu</div>
+      <div class="topic-desc">Migotanie przedsionków, arytmie komorowe, stratyfikacja ryzyka nagłego zgonu sercowego oraz nowoczesne metody monitorowania rytmu.</div>
+    </div>
+    <div class="topic-card">
+      <svg class="topic-icon" viewBox="0 0 48 48" fill="none"><path d="M24 38C12 30 7 22 9 15.5 11 9 19 7 24 13c5-6 13-4 15 2.5 2 6.5-3 14.5-15 22.5Z" stroke="#B8902E" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <div class="topic-title">Niewydolność serca i telemonitoring</div>
+      <div class="topic-desc">Optymalizacja leczenia niewydolności serca, zdalne monitorowanie pacjentów, jakość życia oraz wykorzystanie nowych technologii.</div>
+    </div>
+    <div class="topic-card">
+      <svg class="topic-icon" viewBox="0 0 48 48" fill="none"><path d="M24 6l16 7v11c0 11-7 17-16 18C15 40 8 34 8 23V13l16-7Z" stroke="#B8902E" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 24l5 5 9-11" stroke="#B8902E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="topic-title">Bezpieczeństwo terapii i kardiologia interwencyjna</div>
+      <div class="topic-desc">Zakażenia układów wszczepialnych, ekstrakcje elektrod oraz wyniki leczenia ostrych zespołów wieńcowych.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Klinika w mediach</div>
+  <div class="section-sub">Wybrane procedury pierwsze w regionie lub w kraju, potwierdzone w niezależnych źródłach</div>
+  <div class="media-grid">
+
+    <div class="media-card">
+      <div class="media-card-top"><div class="media-date">5 kwietnia 2024</div></div>
+      <div class="media-card-body">
+        <div class="media-title">Pierwsza w Polsce ekstrakcja elektrod metodą wibracyjną</div>
+        <div class="media-desc">Zespół Kliniki jako pierwszy w Polsce i drugi na świecie zastosował nowy system usuwania elektrod wewnątrzsercowych oparty na wibracji — obie procedury przebiegły bez powikłań.</div>
+        <div class="media-team"><strong>Zespół:</strong> Przybylski, zespół Kliniki Kardiologii</div>
+        <div class="media-sources">
+          <a href="https://www.ur.edu.pl/pl/uniwersytet/aktualnosci/zespol-lekarzy-i-pielegniarek-pod-kierownictwem-prof-dr-hab-n-med-andrzeja-przybylskiego-z-instytutu-nauk-medycznych-zastosowal-po-raz-pierwszy-w-polsce-nowy-system-usuwania-elektrod-oparty-na-wykorzystaniu-wibracji" target="_blank">UR.edu.pl</a>
+          <a href="https://www.rynekzdrowia.pl/Serwis-Kardiologia/Sukces-lekarzy-ze-szpitala-w-Rzeszowie-Po-raz-pierwszy-w-Polsce-usunieto-elektrody-wewnatrzsercowe-nowa-technika,257218,1014.html" target="_blank">Rynek Zdrowia</a>
+          <a href="https://rzeszow.naszemiasto.pl/pierwsze-w-polsce-usuniecie-elektrod-wewnatrzsercowych-nowa/ar/c14-9672429" target="_blank">Nasze Miasto</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="media-card">
+      <div class="media-card-top"><div class="media-date">20 stycznia 2026</div></div>
+      <div class="media-card-body">
+        <div class="media-title">Pierwszy na Podkarpaciu zabieg CARILLON</div>
+        <div class="media-desc">Przezskórna naprawa zastawki mitralnej u czterech pacjentów z ciężką niewydolnością serca, bez otwierania klatki piersiowej i bez znieczulenia ogólnego.</div>
+        <div class="media-team"><strong>Zespół:</strong> Przybylski, Wróbel, Szpunar, Dąbek</div>
+        <div class="media-sources">
+          <a href="https://www.rmf24.pl/regiony/rzeszow/news-serca-naprawione-a-pacjentow-nie-trzeba-bylo-nawet-ciac,nId,8059331" target="_blank">RMF24</a>
+          <a href="https://rzeszow-news.pl/pierwszy-taki-zabieg-na-podkarpaciu-to-przelom-dla-pacjentow-i-sukces-rzeszowskiej-kardiologii/" target="_blank">rzeszow-news.pl</a>
+          <a href="https://torzeszow.pl/lekarze-z-ksw-nr-2-w-rzeszowie-wykonali-zabieg-carillon-pierwszy-taki-na-podkarpaciu/" target="_blank">toRzeszow.pl</a>
+          <a href="https://podkarpackie.pl/index.php/zdrowie/aktualnosci/pierwszy-zabieg-carillon-na-podkarpaciu" target="_blank">podkarpackie.pl</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="media-card">
+      <div class="media-card-top"><div class="media-date">30 kwietnia 2026</div></div>
+      <div class="media-card-body">
+        <div class="media-title">Pierwszy na Podkarpaciu podmostkowy kardiowerter-defibrylator EV-ICD</div>
+        <div class="media-desc">Implantacja u 34-letniego pacjenta z ciężką niewydolnością serca — ostatnia z procedur elektroterapii domykająca pełny zakres leczenia dostępny lokalnie.</div>
+        <div class="media-team"><strong>Zespół:</strong> Przybylski, Wróbel, Szpunar, Sterliński (proktor)</div>
+        <div class="media-sources">
+          <a href="https://supernowosci24.pl/aktualnosci/w-rzeszowie-wszczepiono-urzadzenie-monitorujace-cala-dobe-serce-34-letniego-pacjenta/" target="_blank">Super Nowości</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-title">Aktywność konferencyjna</div>
+  <div class="ehra-card">
+    <div class="ehra-header">
+      <div class="ehra-header-eyebrow">EHRA 2026 — Paryż · ePoster moderowany</div>
+      <div class="ehra-header-title">12–14 kwietnia 2026</div>
+    </div>
+    <div class="ehra-body">
+      <div class="ehra-abstract-title">Preliminary results of a cross-over trial comparing CLS and VVIR pacing in LBBAP patients with chronotropic incompetence</div>
+      <div class="ehra-field"><div class="ehra-label">Autorzy</div><div class="ehra-value">Bartłomiej Wróbel, Jakub Karpiak, Mariusz Wójcik, Paweł Szpunar, Igor Wojtas, Andrzej Przybylski</div></div>
+      <div class="ehra-field"><div class="ehra-label">Afiliacje</div><div class="ehra-value">Klinika Kardiologii z Pododdziałem OZW, Kliniczny Szpital Wojewódzki Nr 2 w Rzeszowie · Collegium Medicum, Uniwersytet Rzeszowski</div></div>
+      <div class="ehra-field"><div class="ehra-label">Prezentujący</div><div class="ehra-value">lek. Bartłomiej Wróbel</div></div>
+      <div class="ehra-desc">Badanie cross-over obejmowało 21 pacjentów z utrwalonym migotaniem przedsionków, niewydolnością chronotropową i wysokim odsetkiem stymulacji komorowej po LBBAP. Dwufazowy protokół CLS vs. VVIR obejmował ocenę wysiłkową, poznawczą i jakości życia. Nie wykazano przewagi CLS nad VVIR w wydolności wysiłkowej, obserwowano natomiast odmienny profil hemodynamiczny podczas obciążenia mentalnego oraz nieoczekiwany wynik dotyczący wydolności kognitywnej w teście PASAT.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Pełna bibliografia zespołu <span class="gold-dot">(2021–2026)</span></div>
+  <div class="section-sub">26 pozycji — publikacje, abstrakty konferencyjne i opracowania eksperckie</div>
+
+  <div class="pub-list">
+
+    <div class="year-label">2026</div>
+    <div class="pub-row">
+      <div class="pub-num">01</div>
+      <div class="pub-body">
+        <div class="pub-authors">Wróbel B., Wójcik M., Szpunar P., et al., Przybylski A.</div>
+        <div class="pub-title">Percutaneous closure of an iatrogenic ventricular septal defect complicated by right ventricular pacemaker lead dislocation</div>
+        <div class="pub-meta"><em>Kardiologia Polska / Polish Heart Journal</em>, 2026 — opis przypadku</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/399721861" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-safety">Powikłania</div>
+    </div>
+
+    <div class="year-label">2025</div>
+    <div class="pub-row">
+      <div class="pub-num">02</div>
+      <div class="pub-body">
+        <div class="pub-authors">Wróbel B., Wójcik M., Szpunar P., Wojtas I., Zaręba L., Karpiak J., Przybylski A.</div>
+        <div class="pub-title">Left bundle branch area pacing in patients requiring permanent pacemaker implantation after transcatheter aortic valve replacement</div>
+        <div class="pub-meta"><em>Kardiologia Polska / Polish Heart Journal</em>, 2025;83(11):1307–1315</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/395757681" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-electro">LBBAP / TAVI</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">03</div>
+      <div class="pub-body">
+        <div class="pub-authors">Mitkowski P., Sterliński M., Czech M., et al., <span class="reg-author">Przybylski A., et al.</span></div>
+        <div class="pub-title">Cost-utility analysis of the use of a wearable cardioverter defibrillator (LifeVest&reg;) versus standard of care in the prevention of sudden cardiac death in patients after myocardial infarction</div>
+        <div class="pub-meta"><em>Kardiologia Polska / Polish Heart Journal</em>, 2025</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/395552919" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-safety">WCD</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">04</div>
+      <div class="pub-body">
+        <div class="pub-authors">Niewiadomska J., Kowalczyk M., <span class="reg-author">Przybylski A., et al.</span>, Kowalski M.</div>
+        <div class="pub-title">Optimization of Cardiac Resynchronization Therapy: Comparison of Acoustic Cardiography and Echocardiographic Methods for Optimizing the Implanted Cardiac System</div>
+        <div class="pub-meta">2025</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/393322636" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-hf">CRT</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">05</div>
+      <div class="pub-body">
+        <div class="pub-authors">Luria D., Tomer O., <span class="reg-author">Przybylski A., et al.</span>, Elitzur Y.</div>
+        <div class="pub-title">Novel concept and device for lead extraction, utilizing vibration energy: results from bench, animal and a first-in-human experiments</div>
+        <div class="pub-meta"><em>Europace</em>, 2025</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/392013547" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-safety">Ekstrakcja elektrod</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">06</div>
+      <div class="pub-body">
+        <div class="pub-authors">Luria D.M., Tomer O., <span class="reg-author">Przybylski A., et al.</span>, Elitzur Y.</div>
+        <div class="pub-title">PO-06-085 Vibration Energy to Extract Chronic Pacemaker and Defibrillator Leads: Results from a Multi-Center, First-in-Human Study</div>
+        <div class="pub-meta"><em>Heart Rhythm</em>, 2025 — abstrakt</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/391122997" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-safety">Ekstrakcja elektrod</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">07</div>
+      <div class="pub-body">
+        <div class="pub-authors">Sterliński M., <span class="reg-author">Przybylski A.</span>, Grabowski M., et al., Wranicz J.K.</div>
+        <div class="pub-title">Wearable cardioverter-defibrillator use in clinical settings in Poland: nationwide observational cohort study</div>
+        <div class="pub-meta"><em>Kardiologia Polska / Polish Heart Journal</em>, 2025</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/388895069" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-safety">WCD / rejestr</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">08</div>
+      <div class="pub-body">
+        <div class="pub-authors">Wróbel B., Karpiak J., Wójcik M., Szpunar P., Wojtas I., Przybylski A.</div>
+        <div class="pub-title">Preliminary results of a cross-over trial comparing CLS and VVIR pacing in LBBAP patients with chronotropic incompetence</div>
+        <div class="pub-meta">EHRA 2026, Paryż — ePoster naukowy (zobacz szczegóły wyżej)</div>
+      </div>
+      <div class="pub-tag tag-electro">LBBAP / CLS</div>
+    </div>
+
+    <div class="year-label">2024</div>
+    <div class="pub-row">
+      <div class="pub-num">09</div>
+      <div class="pub-body">
+        <div class="pub-authors">Sterliński M., Boczar K., Ząbek A., et al., Tajstra M.</div>
+        <div class="pub-title">Single-chamber leadless pacemaker Aveir VR implantation: pioneer experience in Poland. Insights from a multicenter national registry: a preliminary report</div>
+        <div class="pub-meta"><em>Kardiologia Polska / Polish Heart Journal</em>, 2024</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/381252667" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-electro">Leadless pacing</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">10</div>
+      <div class="pub-body">
+        <div class="pub-authors">Wróbel B., Wójcik M., Karpiak J., Przybylski A.</div>
+        <div class="pub-title">Nearly half a century of cardiac pacing evolution: a patient&#8217;s journey through epicardial, transvenous, and leadless pacemakers</div>
+        <div class="pub-meta"><em>Kardiologia Polska / Polish Heart Journal</em>, 2024</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/380731578" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-electro">Elektroterapia</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">11</div>
+      <div class="pub-body">
+        <div class="pub-authors">Wańczura P., Aebisher D., Wiśniowski M., et al., <span class="reg-author">Przybylski A.</span></div>
+        <div class="pub-title">Cost–utility analysis of 3-month telemedical intervention for heart failure patients: a preliminary study from Poland</div>
+        <div class="pub-meta"><em>Healthcare</em>, 2024</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/382104284" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-hf">Telemonitoring</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">12</div>
+      <div class="pub-body">
+        <div class="pub-authors">Wańczura P., Aebisher D., Wiśniowski M., et al., <span class="reg-author">Przybylski A.</span></div>
+        <div class="pub-title">Telemedical intervention and its effect on quality of life in chronic heart failure patients: the results from the telemedicine and e-Health solution pilot program</div>
+        <div class="pub-meta"><em>Journal of Clinical Medicine</em>, 2024</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/380203951" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-hf">Telemonitoring</div>
+    </div>
+
+    <div class="year-label">2023</div>
+    <div class="pub-row">
+      <div class="pub-num">13</div>
+      <div class="pub-body">
+        <div class="pub-authors">Budrejko S., Kempa M., Przybylski A.</div>
+        <div class="pub-title">S-ICD implantation &#8220;tips and tricks&#8221;</div>
+        <div class="pub-meta"><em>Reviews in Cardiovascular Medicine</em>, 2023</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/372346085" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-electro">S-ICD</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">14</div>
+      <div class="pub-body">
+        <div class="pub-authors">Sławiński G., Kempa M., Przybylski A.</div>
+        <div class="pub-title">Prevention of cardiac implantable electronic device infections: a review</div>
+        <div class="pub-meta"><em>Reviews in Cardiovascular Medicine</em>, 2023</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/381507117" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-safety">Zakażenia CIED</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">15</div>
+      <div class="pub-body">
+        <div class="pub-authors">Przybylski A., Jagielski D., Hrymniak B., et al., Sterliński M.</div>
+        <div class="pub-title">Employment of the Evolution RL sheath as a first-choice device shortens transvenous lead extraction time without affecting procedural safety and efficacy compared to its auxiliary use: insights from the prospective multicenter EVO registry</div>
+        <div class="pub-meta"><em>Advances in Clinical and Experimental Medicine</em>, 2023</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/370132681" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-safety">Ekstrakcja elektrod</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">16</div>
+      <div class="pub-body">
+        <div class="pub-authors">Kempa M., Budrejko S., Tajstra M., et al., Przybylski A.</div>
+        <div class="pub-title">Subcutaneous implantable cardioverter-defibrillator therapy in Poland: results of the Polish S-ICD registry</div>
+        <div class="pub-meta"><em>Kardiologia Polska / Polish Heart Journal</em>, 2023</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/369021881" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-electro">S-ICD / rejestr</div>
+    </div>
+
+    <div class="year-label">2022</div>
+    <div class="pub-row">
+      <div class="pub-num">17</div>
+      <div class="pub-body">
+        <div class="pub-authors">Łodyga M., Baranowski R., Zakrzewska J., et al., Szumowski Ł.J.</div>
+        <div class="pub-title">An urgent in-hospital upgrade to resynchronization therapy is associated with lower likelihood of survival as compared to planned procedures</div>
+        <div class="pub-meta"><em>Kardiologia Polska / Polish Heart Journal</em>, 2022</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/364809017" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-hf">CRT</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">18</div>
+      <div class="pub-body">
+        <div class="pub-authors">Wójcik M., Karpiak J., Zaręba L., Przybylski A.</div>
+        <div class="pub-title">The GRACE risk score in patients with ST-segment elevation myocardial infarction and concomitant COVID-19</div>
+        <div class="pub-meta"><em>Archives of Medical Science – Atherosclerotic Diseases</em>, 2022</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/362608463" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-rhythm">STEMI / COVID-19</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">19</div>
+      <div class="pub-body">
+        <div class="pub-authors">Wójcik M., Karpiak J., Zaręba L., Przybylski A.</div>
+        <div class="pub-title">High in-hospital mortality and prevalence of cardiogenic shock in patients with ST-segment elevation myocardial infarction and concomitant COVID-19</div>
+        <div class="pub-meta"><em>Advances in Interventional Cardiology</em>, 2023;19(1):22–30</div>
+      </div>
+      <div class="pub-tag tag-rhythm">STEMI / wstrząs</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">20</div>
+      <div class="pub-body">
+        <div class="pub-authors">Romanek J., Farkowski M.M., Bukowski H., et al., Przybylski A.</div>
+        <div class="pub-title">The cost of CIED infectious complications treatment in Poland from the perspective of Polish hospitals</div>
+        <div class="pub-meta"><em>Kardiologia Polska / Polish Heart Journal</em>, 2022</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/361313987" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-safety">Koszty CIED</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">21</div>
+      <div class="pub-body">
+        <div class="pub-authors">Wójcik M., Gąsior A., Karpiak J., et al., Przybylski A.</div>
+        <div class="pub-title">Treatment outcomes of COVID-19 patients in bi-disciplinary cardiology and cardiac surgery ward</div>
+        <div class="pub-meta"><em>Kardiologia Polska / Polish Heart Journal</em>, 2022</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/358983639" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-rhythm">COVID-19</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">22</div>
+      <div class="pub-body">
+        <div class="pub-authors">Wójcik M., Wilczyńska A., Chlebuś M., Przybylski A.</div>
+        <div class="pub-title">Electrotherapy and electrophysiology problems of COVID-19 infected patients in bi-disciplinary cardiological and cardiac surgery ward</div>
+        <div class="pub-meta"><em>In a Good Rhythm</em>, 2022</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/359580232" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-rhythm">COVID-19</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">23</div>
+      <div class="pub-body">
+        <div class="pub-authors">Kołodzińska A., Głowczyńska R., Grabowski M., et al.</div>
+        <div class="pub-title">Elektrokardiologia</div>
+        <div class="pub-meta">Książka / rozdział, 2022</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/367801606" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-other">Podręcznik</div>
+    </div>
+
+    <div class="year-label">2021</div>
+    <div class="pub-row">
+      <div class="pub-num">24</div>
+      <div class="pub-body">
+        <div class="pub-authors">Kempa M., Przybylski A., Budrejko S., et al., Boveda S.</div>
+        <div class="pub-title">Utilization of subcutaneous cardioverter-defibrillator in Poland and Europe – comparison of the results of multi-center registries</div>
+        <div class="pub-meta"><em>International Journal of Environmental Research and Public Health</em>, 2021</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/353009155" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-electro">S-ICD</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">25</div>
+      <div class="pub-body">
+        <div class="pub-authors">Kempa M., Przybylski A., Budrejko S., et al., Orszulak M.</div>
+        <div class="pub-title">Evolution of implantation technique and indications for a subcutaneous cardioverter-defibrillator: over 7 years of experience in Poland</div>
+        <div class="pub-meta"><em>Kardiologia Polska / Polish Heart Journal</em>, 2021</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/352784140" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-electro">S-ICD</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">26</div>
+      <div class="pub-body">
+        <div class="pub-authors">Kubica J., Adamski P., Niezgoda P., et al., Navarese E.P.</div>
+        <div class="pub-title">A new approach to ticagrelor-based de-escalation of antiplatelet therapy after acute coronary syndrome. A rationale for a randomized, double-blind, placebo-controlled, investigator-initiated, multicenter clinical study</div>
+        <div class="pub-meta"><em>Cardiology Journal</em>, 2021 — współautorstwo środowiskowe</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/352188209" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-rhythm">OZW</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">27</div>
+      <div class="pub-body">
+        <div class="pub-authors">Kempa M., Przybylski A., Budrejko S., et al., Kwaśniewski W.</div>
+        <div class="pub-title">Multicenter registry of subcutaneous cardioverter-defibrillator implantations — preliminary report</div>
+        <div class="pub-meta"><em>Kardiologia Polska / Polish Heart Journal</em>, 2021</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/351668027" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-electro">S-ICD / rejestr</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">28</div>
+      <div class="pub-body">
+        <div class="pub-authors">Kempa M., Mitkowski P., Kowalski O., et al., Kaźmierczak J.</div>
+        <div class="pub-title">Expert opinion of the Working Group on Leadless Pacing appointed by the National Consultant in Cardiology and the Board of the Heart Rhythm Section of the Polish Cardiac Society</div>
+        <div class="pub-meta"><em>Kardiologia Polska / Polish Heart Journal</em>, 2021</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/351207705" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-electro">Leadless pacing</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">29</div>
+      <div class="pub-body">
+        <div class="pub-authors">Tajstra M., Wojtaszczyk A., Sterliński M., et al., Kowalski O.</div>
+        <div class="pub-title">Patients with heart failure and an implanted cardioverter-defibrillator during the COVID-19 pandemic: insights from a multicentre registry in Poland</div>
+        <div class="pub-meta"><em>Kardiologia Polska / Polish Heart Journal</em>, 2021</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/350569160" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-hf">ICD / COVID-19</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">30</div>
+      <div class="pub-body">
+        <div class="pub-authors">Woźniak O., Borowiec K., Konka M., et al., Biernacka K.</div>
+        <div class="pub-title">Implantable cardiac defibrillator events in patients with arrhythmogenic right ventricular cardiomyopathy</div>
+        <div class="pub-meta">2021</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/349838527" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-electro">ICD</div>
+    </div>
+    <div class="pub-row">
+      <div class="pub-num">31</div>
+      <div class="pub-body">
+        <div class="pub-authors">Kempa M., Sterliński M., Mitkowski P., et al., Przybylski A.</div>
+        <div class="pub-title">Safety issues in selected patients implanted with Boston Scientific EMBLEM subcutaneous cardioverter defibrillator systems</div>
+        <div class="pub-meta"><em>Kardiologia Polska / Polish Heart Journal</em>, 2021</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/349613409" target="_blank">ResearchGate ↗</a>
+      </div>
+      <div class="pub-tag tag-electro">S-ICD</div>
+    </div>
+
+  </div>
+
+  <div class="note-box">
+    Lista zebrana na podstawie rekordów PubMed i profilu naukowego prof. A. Przybylskiego na ResearchGate, przefiltrowana do lat 2021–2026 oraz prac z udziałem zespołu Kliniki Kardiologii KSW Nr 2 w Rzeszowie. Pozycje bez podanego linku to abstrakty konferencyjne lub prace bez osobnego wpisu w ResearchGate — zalecana weryfikacja w PubMed/Scopus przed wykorzystaniem formalnym (np. w dorobku do specjalizacji lub habilitacji). Niektóre prace środowiskowe (sekcje PTK, rejestry wieloośrodkowe) zawierają prof. Przybylskiego jako jednego z wielu współautorów.
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-text">
+    <strong>Klinika Kardiologii z Pododdziałem Ostrych Zespołów Wieńcowych</strong><br>
+    Kliniczny Szpital Wojewódzki Nr 2 im. Św. Jadwigi Królowej w Rzeszowie
+  </div>
+</div>
+
+</body>
+</html>
